@@ -737,15 +737,14 @@ class Database:
         
     def get_internship_extensions(self, internship_id: int):
         """Return extension history of an internship"""
-    with self.get_cursor() as cursor:
-
-        cursor.execute("""
-            SELECT *
-            FROM InternshipExtensions
-            WHERE internship_id = %s
-            ORDER BY extended_at DESC;
-        """, (internship_id,)) 
-        return cursor.fetchall()
+        with self.get_cursor() as cursor:
+            cursor.execute("""
+                SELECT *
+                FROM InternshipExtensions
+                WHERE internship_id = %s
+                ORDER BY extended_at DESC;
+            """, (internship_id,)) 
+            return cursor.fetchall()
     
     def delete_internship(self, internship_id: int):
         with self.get_cursor() as cursor:

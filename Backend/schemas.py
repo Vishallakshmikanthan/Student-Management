@@ -282,3 +282,12 @@ class InternshipDocumentsResponse(BaseModel):
 
 class StateUpdateRequest(BaseModel):
     state: Literal['pending', 'active', 'completed']
+
+
+class BatchBarcodeAttendance(BaseModel):
+    students: list[str]
+
+
+class InternshipExtensionRequest(BaseModel):
+    new_end_date: date
+    reason: Optional[str] = None
